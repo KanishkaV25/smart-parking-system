@@ -16,5 +16,6 @@ public class TicketResponseDTO {
     private LocalDateTime entryTime;
     private LocalDateTime exitTime;
     private Double fee;
+    private PricingBreakdownDTO pricingBreakdown;
     private String status;
 }

@@ -246,16 +246,19 @@ function initializeCharts() {
     // Occupancy Chart (doughnut: Available vs Occupied – updates with real API data)
     const occupancyCtx = document.getElementById('occupancyChart');
     if (occupancyCtx) {
-        const avail = lastStats ? lastStats.availableSpots : 0;
-        const occ = lastStats ? lastStats.occupiedSpots : 0;
         charts.occupancy = new Chart(occupancyCtx, {
-            type: 'doughnut',
+            type: 'line',
             data: {
-                labels: ['Available', 'Occupied'],
+                labels: getHourlyOccupancyLabels(),
                 datasets: [{
-                    data: [avail, occ],
-                    backgroundColor: ['#10b981', '#f5a623'],
-                    borderWidth: 0
+                    label: 'Occupancy %',
+                    data: getHourlyOccupancyValues(),
+                    borderColor: '#f5a623',
+                    backgroundColor: 'rgba(245, 166, 35, 0.18)',
+                    fill: true,
+                    tension: 0.35,
+                    pointRadius: 2,
+                    borderWidth: 2
                 }]
             },
             options: {
@@ -264,11 +267,18 @@ function initializeCharts() {
                 plugins: {
                     legend: {
                         labels: { color: textColor }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: { color: textColor },
+                        grid: { color: gridColor }
                     },
-                    tooltip: {
-                        callbacks: {
-                            label: (context) => `${context.label}: ${context.parsed} spots`
-                        }
+                    x: {
+                        ticks: { color: textColor },
+                        grid: { display: false }
                     }
                 }
             }
@@ -281,10 +291,10 @@ function initializeCharts() {
         charts.vehicle = new Chart(vehicleCtx, {
             type: 'doughnut',
             data: {
-                labels: ['Cars', 'Motorcycles'],
+                labels: getVehicleBreakdownLabels(),
                 datasets: [{
-                    data: [8, 4],
-                    backgroundColor: ['#f5a623', '#10b981'],
+                    data: getVehicleBreakdownValues(),
+                    backgroundColor: ['#10b981', '#f5a623', '#ef4444', '#3b82f6'],
                     borderWidth: 0
                 }]
             },
@@ -304,14 +314,13 @@ function initializeCharts() {
     // Revenue Chart (Today's revenue from API – updates when data changes)
     const revenueCtx = document.getElementById('revenueChart');
     if (revenueCtx) {
-        const todayRevenue = lastStats && lastStats.totalRevenueToday != null ? lastStats.totalRevenueToday : 0;
         charts.revenue = new Chart(revenueCtx, {
             type: 'bar',
             data: {
-                labels: ['Today'],
+                labels: getRevenueLabels(),
                 datasets: [{
                     label: 'Revenue ($)',
-                    data: [todayRevenue],
+                    data: getRevenueValues(),
                     backgroundColor: '#ffd700',
                     borderRadius: 6
                 }]
@@ -342,16 +351,63 @@ function initializeCharts() {
 
 function updateCharts() {
     if (!lastStats) return;
-    // Occupancy: Available vs Occupied from API
     if (charts.occupancy && charts.occupancy.data && charts.occupancy.data.datasets[0]) {
-        charts.occupancy.data.datasets[0].data = [lastStats.availableSpots, lastStats.occupiedSpots];
+        charts.occupancy.data.labels = getHourlyOccupancyLabels();
+        charts.occupancy.data.datasets[0].data = getHourlyOccupancyValues();
         charts.occupancy.update('none');
     }
-    // Revenue: Today's revenue from API
+    if (charts.vehicle && charts.vehicle.data && charts.vehicle.data.datasets[0]) {
+        charts.vehicle.data.labels = getVehicleBreakdownLabels();
+        charts.vehicle.data.datasets[0].data = getVehicleBreakdownValues();
+        charts.vehicle.update('none');
+    }
     if (charts.revenue && charts.revenue.data && charts.revenue.data.datasets[0]) {
-        charts.revenue.data.datasets[0].data = [lastStats.totalRevenueToday != null ? lastStats.totalRevenueToday : 0];
+        charts.revenue.data.labels = getRevenueLabels();
+        charts.revenue.data.datasets[0].data = getRevenueValues();
         charts.revenue.update('none');
     }
+}
+
+function getRevenueLabels() {
+    return (lastStats?.dailyRevenueLast7Days || []).map(item => shortDateLabel(item.date));
+}
+
+function getRevenueValues() {
+    return (lastStats?.dailyRevenueLast7Days || []).map(item => item.revenue || 0);
+}
+
+function getHourlyOccupancyLabels() {
+    return (lastStats?.occupancyByHourToday || []).map(item => formatHour(item.hour));
+}
+
+function getHourlyOccupancyValues() {
+    return (lastStats?.occupancyByHourToday || []).map(item => item.occupancyPercentage || 0);
+}
+
+function getVehicleBreakdownLabels() {
+    return (lastStats?.vehicleTypeBreakdown || []).map(item => vehicleTypeLabel(item.vehicleType));
+}
+
+function getVehicleBreakdownValues() {
+    return (lastStats?.vehicleTypeBreakdown || []).map(item => item.count || 0);
+}
+
+function shortDateLabel(dateText) {
+    if (!dateText) return '';
+    const date = new Date(`${dateText}T00:00:00`);
+    return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+}
+
+function formatHour(hour) {
+    const normalized = Number(hour || 0);
+    const suffix = normalized >= 12 ? 'PM' : 'AM';
+    const display = normalized % 12 === 0 ? 12 : normalized % 12;
+    return `${display} ${suffix}`;
+}
+
+function vehicleTypeLabel(type) {
+    const labels = { BIKE: 'Bikes', CAR: 'Cars', SUV: 'SUVs', EV: 'EVs' };
+    return labels[type] || type;
 }
 
 function updateChartTheme() {
@@ -487,6 +543,9 @@ async function fetchStats() {
             // Update trends
             const occupancyRate = data.totalSpots > 0 ? (data.occupiedSpots / data.totalSpots * 100).toFixed(0) : 0;
             document.getElementById('occupied-trend').innerText = `${occupancyRate}% full`;
+            document.getElementById('available-trend').innerText = `${data.activeTickets || 0} active tickets`;
+            updateAnalyticsCards(data);
+            renderActivityFeed(data.recentActivity || []);
             updateCharts();
         } else if (response.status === 403) {
             logoutBtn.click();
@@ -494,6 +553,65 @@ async function fetchStats() {
     } catch (e) {
         console.error(e);
     }
+}
+
+function updateAnalyticsCards(data) {
+    const totalRevenue = (data.dailyRevenueLast7Days || []).reduce((sum, item) => sum + (item.revenue || 0), 0);
+    const totalVehicles = (data.vehicleTypeBreakdown || []).reduce((sum, item) => sum + (item.count || 0), 0);
+    const peak = (data.peakUsageHours || [])[0];
+
+    setTextIfPresent('report-total-revenue', `$${totalRevenue.toFixed(2)}`);
+    setTextIfPresent('report-total-vehicles', totalVehicles);
+    setTextIfPresent('report-avg-duration', formatDuration(data.averageParkingDurationMinutes || 0));
+    setTextIfPresent('report-peak-hour', peak ? formatHour(peak.hour) : 'N/A');
+}
+
+function setTextIfPresent(id, value) {
+    const element = document.getElementById(id);
+    if (element) {
+        element.innerText = value;
+    }
+}
+
+function formatDuration(minutes) {
+    if (!minutes) return '0m';
+    if (minutes < 60) return `${Math.round(minutes)}m`;
+    const hours = Math.floor(minutes / 60);
+    const mins = Math.round(minutes % 60);
+    return mins > 0 ? `${hours}h ${mins}m` : `${hours}h`;
+}
+
+function renderActivityFeed(items) {
+    const activityList = document.getElementById('activity-list');
+    if (!activityList) return;
+
+    if (!items.length) {
+        activityList.innerHTML = `
+            <div class="activity-item">
+                <div class="activity-icon entry">E</div>
+                <div class="activity-details">
+                    <span class="activity-title">No recent activity</span>
+                    <span class="activity-time">Start parking vehicles to see activity</span>
+                </div>
+            </div>
+        `;
+        return;
+    }
+
+    activityList.innerHTML = items.map(item => {
+        const isExit = item.action === 'EXIT' || item.action === 'LOST_TICKET';
+        const iconType = isExit ? 'exit' : 'entry';
+        const iconText = isExit ? 'X' : 'E';
+        return `
+            <div class="activity-item">
+                <div class="activity-icon ${iconType}">${iconText}</div>
+                <div class="activity-details">
+                    <span class="activity-title">${item.details || item.action}</span>
+                    <span class="activity-time">${item.timestamp || item.username || ''}</span>
+                </div>
+            </div>
+        `;
+    }).join('');
 }
 
 // ========== ACTIVITY ==========
@@ -578,7 +696,15 @@ exitForm.addEventListener('submit', async (e) => {
 
         const data = await response.json();
         if (response.ok) {
-            msgDiv.innerHTML = `<div class="alert alert-success">Vehicle exited successfully!<br>Fee: $${data.fee}</div>`;
+            const breakdown = data.pricingBreakdown;
+            const breakdownHtml = breakdown ? `
+                <br>Duration: ${breakdown.totalMinutes ?? 0} minutes
+                <br>Billable hours: ${breakdown.billableHours ?? 0}
+                <br>Base amount: $${breakdown.baseAmount ?? 0}
+                <br>Peak surcharge: $${breakdown.peakSurcharge ?? 0}
+                <br>Daily cap applied: ${breakdown.dailyMaxApplied ? 'Yes' : 'No'}
+            ` : '';
+            msgDiv.innerHTML = `<div class="alert alert-success">Vehicle exited successfully!<br>Fee: $${data.fee}${breakdownHtml}</div>`;
             exitForm.reset();
             fetchStats();
 

@@ -35,5 +35,33 @@ public class Ticket extends BaseEntity {
 
     private Double fee;
 
+    private Double hourlyRate;
+
+    private Integer gracePeriodMinutes;
+
+    private Boolean gracePeriodApplied;
+
+    private Long totalMinutes;
+
+    private Long billableHours;
+
+    private Double baseAmount;
+
+    private Integer peakHours;
+
+    private Double peakMultiplier;
+
+    private Double peakSurcharge;
+
+    private Double subtotal;
+
+    private Double dailyMaxCharge;
+
+    private Boolean dailyMaxApplied;
+
+    private Boolean lostTicketApplied;
+
+    private Double lostTicketFee;
+
     private boolean active;
 }

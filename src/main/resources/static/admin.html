@@ -1,0 +1,780 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#ffffff",
+              "surface-variant": "#e0e3e5",
+              "primary-fixed": "#d8e3fb",
+              "primary-fixed-dim": "#bcc7de",
+              error: "#ba1a1a",
+              primary: "#091426",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "on-surface-variant": "#45474c",
+              "secondary-container": "#40c2fd",
+              "on-error-container": "#93000a",
+              "on-secondary-fixed": "#001e2c",
+              "surface-container-lowest": "#ffffff",
+              "surface-dim": "#d8dadc",
+              "on-primary": "#ffffff",
+              "on-tertiary-fixed": "#131b2e",
+              "outline-variant": "#c5c6cd",
+              "on-tertiary-container": "#888fa7",
+              "surface-container-low": "#f2f4f6",
+              outline: "#75777d",
+              "on-tertiary": "#ffffff",
+              "surface-container-highest": "#e0e3e5",
+              "on-primary-fixed": "#111c2d",
+              "tertiary-fixed": "#dae2fd",
+              secondary: "#00668a",
+              "surface-tint": "#545f73",
+              "inverse-primary": "#bcc7de",
+              "secondary-fixed-dim": "#7bd0ff",
+              "on-secondary-container": "#004d6a",
+              "surface-bright": "#f7f9fb",
+              "primary-container": "#1e293b",
+              background: "#f7f9fb",
+              "surface-container-high": "#e6e8ea",
+              "surface-container": "#eceef0",
+              "tertiary-container": "#20283c",
+              "secondary-fixed": "#c4e7ff",
+              "on-tertiary-fixed-variant": "#3f465c",
+              tertiary: "#0b1426",
+              "inverse-on-surface": "#eff1f3",
+              "inverse-surface": "#2d3133",
+              "on-background": "#191c1e",
+              "on-secondary-fixed-variant": "#004c69",
+              "on-primary-fixed-variant": "#3c475a",
+              "on-primary-container": "#8590a6",
+              "tertiary-fixed-dim": "#bec6e0",
+              surface: "#f7f9fb",
+              "on-surface": "#191c1e",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            fontFamily: {
+              headline: ["Inter"],
+              body: ["Inter"],
+              label: ["Inter"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      .glass-overlay {
+        backdrop-filter: blur(20px);
+        background: rgba(255, 255, 255, 0.85);
+      }
+      .custom-shadow {
+        box-shadow: 0 24px 48px -12px rgba(9, 20, 38, 0.12);
+      }
+    </style>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body class="bg-surface text-on-surface min-h-screen">
+    <!-- NavigationDrawer Component -->
+    <aside
+      class="fixed left-0 top-0 h-full z-40 py-6 px-4 bg-[#1e293b] h-full w-72 flex-col shadow-2xl shadow-slate-900/50 md:flex hidden"
+    >
+      <div class="mb-10 px-4">
+        <span class="text-2xl font-black text-white tracking-tighter"
+          >ParkIQ</span
+        >
+      </div>
+      <nav class="flex-1 space-y-1">
+        <a
+          class="text-[#94a3b8] hover:text-white flex items-center gap-3 px-4 py-3 mb-1 hover:bg-slate-800/40 transition-all"
+          href="#"
+        >
+          <span class="material-symbols-outlined">dashboard</span>
+          <span class="font-inter tracking-tight font-semibold">Dashboard</span>
+        </a>
+        <a
+          class="text-[#94a3b8] hover:text-white flex items-center gap-3 px-4 py-3 mb-1 hover:bg-slate-800/40 transition-all"
+          href="#"
+        >
+          <span class="material-symbols-outlined">map</span>
+          <span class="font-inter tracking-tight font-semibold">Live Map</span>
+        </a>
+        <a
+          class="text-[#94a3b8] hover:text-white flex items-center gap-3 px-4 py-3 mb-1 hover:bg-slate-800/40 transition-all"
+          href="#"
+        >
+          <span class="material-symbols-outlined">event_seat</span>
+          <span class="font-inter tracking-tight font-semibold"
+            >Reservations</span
+          >
+        </a>
+        <a
+          class="text-[#94a3b8] hover:text-white flex items-center gap-3 px-4 py-3 mb-1 hover:bg-slate-800/40 transition-all"
+          href="#"
+        >
+          <span class="material-symbols-outlined">confirmation_number</span>
+          <span class="font-inter tracking-tight font-semibold">Tickets</span>
+        </a>
+        <a
+          class="text-[#38bdf8] bg-slate-800/50 rounded-lg flex items-center gap-3 px-4 py-3 mb-1 transition-all"
+          href="#"
+        >
+          <span class="material-symbols-outlined">settings</span>
+          <span class="font-inter tracking-tight font-semibold">Admin</span>
+        </a>
+      </nav>
+      <div class="mt-auto px-4 pt-6 border-t border-slate-700/50">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-slate-700 overflow-hidden">
+            <img
+              alt="User Profile Avatar"
+              data-alt="high-end professional headshot of a corporate executive with neutral background and soft studio lighting"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCi9k8M9onqQR1_czwMOihokjWDf-vFKwrUjnQxpb_G4oUCM2R1_qqXPyhoPGazhWKdlhBkO1oD6Wv7yxAATFBj3DKLtvpyNoPoJgQHzdBbxEmCQKDw1bGIPZReJveL6Ty7wsYy-2HV3_1ZKCfqzT5QQ9gQ3AI6NJBmJrHU3tqqdVLeJRoTCH9vT5lZDKhuuu8oEjEdHj764aLlv2Z3zL6ax8FfhCbOzgJJXWF1qRmtDZjkVlCSUdJ7ouyRHPuz3cZ9XDq8OyV0TTo"
+            />
+          </div>
+          <div>
+            <p class="text-sm font-bold text-white">Alex Rivera</p>
+            <p class="text-xs text-slate-400">System Admin</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <!-- Main Content Area -->
+    <main class="md:ml-72 min-h-screen">
+      <!-- TopAppBar Component -->
+      <header
+        class="flex justify-between items-center px-8 sticky top-0 z-30 bg-white dark:bg-slate-900 w-full h-16 bg-[#f2f4f6] dark:bg-slate-800"
+      >
+        <div class="flex items-center gap-4">
+          <button class="md:hidden text-primary">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <h1
+            class="text-sm font-medium uppercase tracking-widest text-[#45474c] dark:text-slate-100"
+          >
+            Operational Overview
+          </h1>
+        </div>
+        <div class="flex items-center gap-6">
+          <button
+            class="text-on-surface-variant hover:text-primary transition-colors"
+          >
+            <span class="material-symbols-outlined">search</span>
+          </button>
+          <button
+            class="text-on-surface-variant hover:text-primary transition-colors"
+          >
+            <span class="material-symbols-outlined">notifications</span>
+          </button>
+          <div
+            class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden"
+          >
+            <img
+              alt="User Profile Avatar"
+              data-alt="close-up of a stylish minimalist user profile icon with abstract geometric background in blue tones"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXq0RDXHBkzVBUKAqwqxz525-RfmnzaGPeGd_Iq-3cXTxHnsjUnXxM7QisRAA0QEQLxeNKbSLqhdkU9ev5SqaV2dopQTzakheb0m2c5un1b-7dzwHW3TDCaeEGUP367_mBCurRY0AfiY2jdrIfxOobwU0csR2CuekasHNstCghVHOOGqZJRxdsgtV9NK4skt6dc7xuyjffHFWl-LLTDPlcPvcr4_viAi0Mzx7FTmboD7giX-1DVopIPtnVPneztGaZZtsrSGAZ2Bg"
+            />
+          </div>
+        </div>
+      </header>
+      <!-- Admin Content Canvas -->
+      <div class="p-8 max-w-7xl mx-auto space-y-12">
+        <!-- Header & Tabs Asymmetric Layout -->
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-8"
+        >
+          <div class="max-w-xl">
+            <span
+              class="text-secondary font-bold tracking-widest text-xs uppercase mb-2 block"
+              >Management Console</span
+            >
+            <h2
+              class="text-4xl font-extrabold text-primary tracking-tight leading-none mb-4"
+            >
+              Infrastructure Control
+            </h2>
+            <p class="text-on-surface-variant leading-relaxed">
+              System-wide administration of parking assets, user permissions,
+              dynamic pricing models, and security audit protocols.
+            </p>
+          </div>
+          <div class="flex bg-surface-container-low p-1.5 rounded-xl gap-1">
+            <button
+              class="px-6 py-2.5 rounded-lg text-sm font-bold bg-white shadow-sm text-primary transition-all"
+            >
+              Spots
+            </button>
+            <button
+              class="px-6 py-2.5 rounded-lg text-sm font-semibold text-on-surface-variant hover:bg-white/50 transition-all"
+            >
+              Users
+            </button>
+            <button
+              class="px-6 py-2.5 rounded-lg text-sm font-semibold text-on-surface-variant hover:bg-white/50 transition-all"
+            >
+              Pricing
+            </button>
+            <button
+              class="px-6 py-2.5 rounded-lg text-sm font-semibold text-on-surface-variant hover:bg-white/50 transition-all"
+            >
+              Audit Logs
+            </button>
+          </div>
+        </div>
+        <!-- Bento Grid Section: Spots Tab Focus -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+          <!-- Main Data Table Card -->
+          <div
+            class="lg:col-span-3 bg-surface-container-lowest rounded-xl custom-shadow overflow-hidden"
+          >
+            <div class="p-8 flex items-center justify-between">
+              <h3 class="text-xl font-bold text-primary">
+                Managed Parking Spots
+              </h3>
+              <button
+                class="bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-bold flex items-center gap-2 hover:opacity-90 transition-opacity"
+              >
+                <span class="material-symbols-outlined text-sm">add</span>
+                Allocate New Spot
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead
+                  class="bg-surface-container-low text-on-surface-variant uppercase text-xs tracking-widest font-bold"
+                >
+                  <tr>
+                    <th class="px-8 py-4">Spot ID</th>
+                    <th class="px-8 py-4">Zone</th>
+                    <th class="px-8 py-4">Status</th>
+                    <th class="px-8 py-4">Type</th>
+                    <th class="px-8 py-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-surface-container-low">
+                  <tr class="hover:bg-surface-bright transition-colors">
+                    <td class="px-8 py-6 font-bold text-primary">A-102</td>
+                    <td class="px-8 py-6 text-on-surface-variant">
+                      North Wing · Level 1
+                    </td>
+                    <td class="px-8 py-6">
+                      <span
+                        class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-secondary-fixed text-on-secondary-fixed"
+                      >
+                        Occupied
+                      </span>
+                    </td>
+                    <td class="px-8 py-6 text-on-surface-variant">Standard</td>
+                    <td class="px-8 py-6 text-right space-x-2">
+                      <button
+                        class="p-2 text-on-surface-variant hover:text-secondary hover:bg-secondary-fixed rounded-lg transition-all"
+                      >
+                        <span class="material-symbols-outlined text-xl"
+                          >edit</span
+                        >
+                      </button>
+                      <button
+                        class="p-2 text-on-surface-variant hover:text-error hover:bg-error-container rounded-lg transition-all"
+                      >
+                        <span class="material-symbols-outlined text-xl"
+                          >block</span
+                        >
+                      </button>
+                      <button
+                        class="p-2 text-on-surface-variant hover:text-error hover:bg-error-container rounded-lg transition-all"
+                      >
+                        <span class="material-symbols-outlined text-xl"
+                          >delete</span
+                        >
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-bright transition-colors">
+                    <td class="px-8 py-6 font-bold text-primary">B-045</td>
+                    <td class="px-8 py-6 text-on-surface-variant">
+                      East Plaza · Level 2
+                    </td>
+                    <td class="px-8 py-6">
+                      <span
+                        class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-surface-container-high text-on-surface-variant"
+                      >
+                        Available
+                      </span>
+                    </td>
+                    <td class="px-8 py-6 text-on-surface-variant">
+                      EV Charging
+                    </td>
+                    <td class="px-8 py-6 text-right space-x-2">
+                      <button
+                        class="p-2 text-on-surface-variant hover:text-secondary hover:bg-secondary-fixed rounded-lg transition-all"
+                      >
+                        <span class="material-symbols-outlined text-xl"
+                          >edit</span
+                        >
+                      </button>
+                      <button
+                        class="p-2 text-on-surface-variant hover:text-error hover:bg-error-container rounded-lg transition-all"
+                      >
+                        <span class="material-symbols-outlined text-xl"
+                          >block</span
+                        >
+                      </button>
+                      <button
+                        class="p-2 text-on-surface-variant hover:text-error hover:bg-error-container rounded-lg transition-all"
+                      >
+                        <span class="material-symbols-outlined text-xl"
+                          >delete</span
+                        >
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-bright transition-colors">
+                    <td class="px-8 py-6 font-bold text-primary">C-012</td>
+                    <td class="px-8 py-6 text-on-surface-variant">
+                      South Terminal
+                    </td>
+                    <td class="px-8 py-6">
+                      <span
+                        class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-error-container text-on-error-container"
+                      >
+                        Maintenance
+                      </span>
+                    </td>
+                    <td class="px-8 py-6 text-on-surface-variant">
+                      Valet Only
+                    </td>
+                    <td class="px-8 py-6 text-right space-x-2">
+                      <button
+                        class="p-2 text-on-surface-variant hover:text-secondary hover:bg-secondary-fixed rounded-lg transition-all"
+                      >
+                        <span class="material-symbols-outlined text-xl"
+                          >edit</span
+                        >
+                      </button>
+                      <button
+                        class="p-2 text-on-surface-variant hover:text-error hover:bg-error-container rounded-lg transition-all"
+                      >
+                        <span class="material-symbols-outlined text-xl"
+                          >block</span
+                        >
+                      </button>
+                      <button
+                        class="p-2 text-on-surface-variant hover:text-error hover:bg-error-container rounded-lg transition-all"
+                      >
+                        <span class="material-symbols-outlined text-xl"
+                          >delete</span
+                        >
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <!-- Sidebar Summary Cards -->
+          <div class="space-y-8">
+            <div
+              class="bg-primary text-white p-8 rounded-xl custom-shadow flex flex-col justify-between h-48 relative overflow-hidden"
+            >
+              <div class="relative z-10">
+                <h4
+                  class="text-xs uppercase tracking-widest font-bold opacity-60 mb-2"
+                >
+                  Total Capacity
+                </h4>
+                <p class="text-4xl font-black">2,480</p>
+              </div>
+              <div
+                class="relative z-10 flex items-center gap-2 text-secondary-container"
+              >
+                <span class="material-symbols-outlined text-sm"
+                  >trending_up</span
+                >
+                <span class="text-xs font-bold">+12% from last month</span>
+              </div>
+              <!-- Abstract Pattern Background -->
+              <div
+                class="absolute -right-8 -bottom-8 w-32 h-32 bg-primary-container rounded-full opacity-30"
+              ></div>
+              <div
+                class="absolute -left-4 -top-4 w-24 h-24 border border-white/5 rounded-full"
+              ></div>
+            </div>
+            <div
+              class="bg-surface-container-lowest p-8 rounded-xl custom-shadow border-l-4 border-secondary"
+            >
+              <h4 class="text-sm font-bold text-primary mb-4">
+                Real-time Load
+              </h4>
+              <div
+                class="w-full bg-surface-container-low h-3 rounded-full mb-4"
+              >
+                <div class="bg-secondary h-3 rounded-full w-3/4"></div>
+              </div>
+              <div class="flex justify-between text-xs font-bold">
+                <span class="text-on-surface-variant">75% Utilization</span>
+                <span class="text-primary">1,860/2,480</span>
+              </div>
+            </div>
+            <div class="bg-white p-6 rounded-xl custom-shadow text-center">
+              <img
+                alt="Access QR"
+                class="mx-auto mb-4 opacity-80"
+                data-alt="a high-contrast black and white QR code displayed on a modern sleek digital kiosk interface"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6Y-GzMUl6s9bLQStQ2hcfxsaz4LX78V9sc4-nzcwn7masLuhOaPrbl9MIZh-Dd1ew1WFoYE6_nEtdypP2OKwctABpaWMjBAoYIxsyP_JDPz3phmDsVEb9NP-N-WwY9mO3BcFy0K8Pnqc5S5w4RBjbkli9QdTYtKJjHRrHnYYzuO41MvgQ9e3Y45g4uRtb1StH8gpXppwkEtvZsciVqLMsNKydesYzVcJpFzTlREJcXruhpiePUM_F2n1jIzfBpJswbqKHet7La68"
+              />
+              <p class="text-xs font-bold text-on-surface-variant">
+                Internal Admin Node
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- Pricing Section (Asynchronous pattern) -->
+        <section class="space-y-8">
+          <div class="flex items-center gap-4">
+            <h3 class="text-2xl font-bold text-primary">
+              Dynamic Pricing Matrices
+            </h3>
+            <div class="h-px flex-1 bg-surface-container-low"></div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Pricing Card 1 -->
+            <div
+              class="bg-surface-container-lowest p-6 rounded-xl custom-shadow hover:-translate-y-1 transition-transform duration-300"
+            >
+              <div
+                class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center text-primary mb-6"
+              >
+                <span class="material-symbols-outlined">directions_car</span>
+              </div>
+              <h4 class="font-bold text-lg mb-1">Standard Sedan</h4>
+              <p class="text-on-surface-variant text-sm mb-6">
+                Standard parking dimension
+              </p>
+              <div class="flex items-baseline gap-1 mb-8">
+                <span class="text-2xl font-black text-primary">$4.50</span>
+                <span class="text-on-surface-variant text-xs font-medium"
+                  >/ hour</span
+                >
+              </div>
+              <button
+                class="w-full py-3 rounded-lg bg-surface-container-high text-primary font-bold text-sm hover:bg-secondary hover:text-white transition-all"
+              >
+                Adjust Rate
+              </button>
+            </div>
+            <!-- Pricing Card 2 -->
+            <div
+              class="bg-surface-container-lowest p-6 rounded-xl custom-shadow hover:-translate-y-1 transition-transform duration-300"
+            >
+              <div
+                class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center text-primary mb-6"
+              >
+                <span class="material-symbols-outlined">electric_car</span>
+              </div>
+              <h4 class="font-bold text-lg mb-1">EV Premier</h4>
+              <p class="text-on-surface-variant text-sm mb-6">
+                Including fast-charge access
+              </p>
+              <div class="flex items-baseline gap-1 mb-8">
+                <span class="text-2xl font-black text-primary">$8.00</span>
+                <span class="text-on-surface-variant text-xs font-medium"
+                  >/ hour</span
+                >
+              </div>
+              <button
+                class="w-full py-3 rounded-lg bg-surface-container-high text-primary font-bold text-sm hover:bg-secondary hover:text-white transition-all"
+              >
+                Adjust Rate
+              </button>
+            </div>
+            <!-- Pricing Card 3 -->
+            <div
+              class="bg-surface-container-lowest p-6 rounded-xl custom-shadow hover:-translate-y-1 transition-transform duration-300"
+            >
+              <div
+                class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center text-primary mb-6"
+              >
+                <span class="material-symbols-outlined">moped</span>
+              </div>
+              <h4 class="font-bold text-lg mb-1">Two-Wheeler</h4>
+              <p class="text-on-surface-variant text-sm mb-6">
+                Compact bay zones
+              </p>
+              <div class="flex items-baseline gap-1 mb-8">
+                <span class="text-2xl font-black text-primary">$2.00</span>
+                <span class="text-on-surface-variant text-xs font-medium"
+                  >/ hour</span
+                >
+              </div>
+              <button
+                class="w-full py-3 rounded-lg bg-surface-container-high text-primary font-bold text-sm hover:bg-secondary hover:text-white transition-all"
+              >
+                Adjust Rate
+              </button>
+            </div>
+            <!-- Pricing Card 4 -->
+            <div
+              class="bg-surface-container-lowest p-6 rounded-xl custom-shadow hover:-translate-y-1 transition-transform duration-300"
+            >
+              <div
+                class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center text-primary mb-6"
+              >
+                <span class="material-symbols-outlined">local_shipping</span>
+              </div>
+              <h4 class="font-bold text-lg mb-1">Oversized / Truck</h4>
+              <p class="text-on-surface-variant text-sm mb-6">
+                Extended length bays
+              </p>
+              <div class="flex items-baseline gap-1 mb-8">
+                <span class="text-2xl font-black text-primary">$12.50</span>
+                <span class="text-on-surface-variant text-xs font-medium"
+                  >/ hour</span
+                >
+              </div>
+              <button
+                class="w-full py-3 rounded-lg bg-surface-container-high text-primary font-bold text-sm hover:bg-secondary hover:text-white transition-all"
+              >
+                Adjust Rate
+              </button>
+            </div>
+          </div>
+        </section>
+        <!-- User Management & Logs (Split Horizontal) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 pb-12">
+          <!-- Users Management -->
+          <div
+            class="bg-surface-container-lowest rounded-xl custom-shadow overflow-hidden"
+          >
+            <div class="p-8">
+              <h3 class="text-xl font-bold text-primary mb-6">
+                Authorized Personnel
+              </h3>
+              <div class="space-y-6">
+                <div
+                  class="flex items-center justify-between p-4 bg-surface-bright rounded-lg"
+                >
+                  <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-full overflow-hidden">
+                      <img
+                        alt="User Avatar"
+                        data-alt="portrait of a confident female security manager in a modern office setting with natural light"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqywbNYVENyjzB6FNqNgReQ0p0SY1NatTMdIdWCM_1Hs7xuzWIexLrVgj9ERnTG1SNDRNRyH2FepBD9rhQ7eY5T1SbIUnKwbQq4_P3lG4U52TQTZB3-HI0oRFkVTPY-9cT6_LmbIroezhj_O5n0je-rJAWXF68oFfrYXgvonEsYefu5J9pgkInoyXD9T6A0JSBM-DAS2GwrRsXGxwfv7Vb03bAVdD-HneL41eaThdkShZtFJhW87TkJ1MUF1_YRSAxD8PdrwG8kHs"
+                      />
+                    </div>
+                    <div>
+                      <p class="font-bold text-primary">Julianne Devis</p>
+                      <p class="text-xs text-on-surface-variant">
+                        j.devis@parkiq.tech
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-bold bg-primary-fixed text-on-primary-fixed"
+                    >Ops Lead</span
+                  >
+                </div>
+                <div
+                  class="flex items-center justify-between p-4 bg-surface-bright rounded-lg"
+                >
+                  <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-full overflow-hidden">
+                      <img
+                        alt="User Avatar"
+                        data-alt="close-up of a smiling young professional man with glasses and a friendly expression"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZQUgHrNiXx9WhFuevtDlRqj3qjqgHjDi5-UwbIckZXT0u0F3S5-IG1bz6y9xqXRli7VXHyjfqgLEYQ_cbqT0667ZFJP-3X5YgG5yamdll82t8yvlWHLkaCJPvpb0uZ9v1XOKh_S5kL67nyRv8wyhioIP62KXx3-eewUV3nRW6dkxPgr1bbznRd1zJDVAux32ufQhosG0b3h4uJq7Cr4Xc6er3EZ-uZ6TP8ycBZuC-hX3sgjyBgjfWrobgEqYdRyUsrdN3omu6kQY"
+                      />
+                    </div>
+                    <div>
+                      <p class="font-bold text-primary">Marcus Kross</p>
+                      <p class="text-xs text-on-surface-variant">
+                        m.kross@parkiq.tech
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-bold bg-secondary-fixed text-on-secondary-fixed"
+                    >Technician</span
+                  >
+                </div>
+                <div
+                  class="flex items-center justify-between p-4 bg-surface-bright rounded-lg"
+                >
+                  <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-full overflow-hidden">
+                      <img
+                        alt="User Avatar"
+                        data-alt="professional woman in her 40s with a warm and capable look in a tech workspace"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTrfAp0cT-HNDTLH2rt6iWuHHuoDY5YW2aGWVSdFuMszeJUHNs42h_bz4y440YJSmABsg6gNRShbxpmJsrDf6zMIL7dAYEstf_FwWRMrmiuwR20zcTk9qZFUqIUyt7ZO_pVdOnWCDlIEMO_PyMUri1fXRdYU1kv9zKF28_gKlTnnhM3FcDl0s0N4fYPT47NsvTgtkqHF0NN_BTmsUeDDl_d6oJzErGxtIPZ9nG6j3KuSRK5SDXxW-46bPVVkF6Oo9TNEBnk4XlKq0"
+                      />
+                    </div>
+                    <div>
+                      <p class="font-bold text-primary">Sarah L'Orange</p>
+                      <p class="text-xs text-on-surface-variant">
+                        s.orange@parkiq.tech
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-bold bg-surface-container-high text-on-surface-variant"
+                    >Security</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Audit Logs -->
+          <div
+            class="bg-surface-container-lowest rounded-xl custom-shadow overflow-hidden"
+          >
+            <div class="p-8">
+              <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-primary">
+                  System Audit Logs
+                </h3>
+                <button
+                  class="text-secondary text-sm font-bold flex items-center gap-1"
+                >
+                  <span class="material-symbols-outlined text-sm"
+                    >filter_list</span
+                  >
+                  Filter
+                </button>
+              </div>
+              <div class="space-y-4">
+                <div class="border-l-4 border-secondary pl-4 py-2">
+                  <p class="text-sm font-bold text-primary">
+                    Gate Override Triggered
+                  </p>
+                  <p class="text-xs text-on-surface-variant mb-1">
+                    Entrance Gate #4 · Manual Command
+                  </p>
+                  <div class="flex items-center justify-between">
+                    <span
+                      class="text-[10px] font-bold text-on-tertiary-container uppercase tracking-wider"
+                      >12:45 PM · 14 Oct</span
+                    >
+                    <span
+                      class="text-[10px] font-bold px-2 py-0.5 bg-secondary-fixed text-on-secondary-fixed rounded"
+                      >SECURITY_CMD</span
+                    >
+                  </div>
+                </div>
+                <div class="border-l-4 border-error pl-4 py-2">
+                  <p class="text-sm font-bold text-primary">
+                    Sensor Connectivity Loss
+                  </p>
+                  <p class="text-xs text-on-surface-variant mb-1">
+                    Zone B · Nodes 12-18 Offline
+                  </p>
+                  <div class="flex items-center justify-between">
+                    <span
+                      class="text-[10px] font-bold text-on-tertiary-container uppercase tracking-wider"
+                      >11:22 AM · 14 Oct</span
+                    >
+                    <span
+                      class="text-[10px] font-bold px-2 py-0.5 bg-error-container text-on-error-container rounded"
+                      >HARDWARE_ERR</span
+                    >
+                  </div>
+                </div>
+                <div class="border-l-4 border-primary pl-4 py-2">
+                  <p class="text-sm font-bold text-primary">
+                    Pricing Protocol Updated
+                  </p>
+                  <p class="text-xs text-on-surface-variant mb-1">
+                    Holiday Surge Pricing Active
+                  </p>
+                  <div class="flex items-center justify-between">
+                    <span
+                      class="text-[10px] font-bold text-on-tertiary-container uppercase tracking-wider"
+                      >09:00 AM · 14 Oct</span
+                    >
+                    <span
+                      class="text-[10px] font-bold px-2 py-0.5 bg-primary-fixed text-on-primary-fixed rounded"
+                      >SYSTEM_INFO</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- Mobile Bottom Navigation Shell -->
+    <nav
+      class="md:hidden fixed bottom-0 left-0 w-full bg-white glass-overlay border-t border-surface-container-high px-6 py-4 flex justify-between items-center z-50"
+    >
+      <a
+        class="text-on-surface-variant flex flex-col items-center gap-1"
+        href="#"
+      >
+        <span class="material-symbols-outlined">dashboard</span>
+        <span class="text-[10px] font-bold uppercase tracking-widest"
+          >Dash</span
+        >
+      </a>
+      <a
+        class="text-on-surface-variant flex flex-col items-center gap-1"
+        href="#"
+      >
+        <span class="material-symbols-outlined">map</span>
+        <span class="text-[10px] font-bold uppercase tracking-widest">Map</span>
+      </a>
+      <a class="text-secondary flex flex-col items-center gap-1" href="#">
+        <span class="material-symbols-outlined">settings</span>
+        <span class="text-[10px] font-bold uppercase tracking-widest"
+          >Admin</span
+        >
+      </a>
+      <a
+        class="text-on-surface-variant flex flex-col items-center gap-1"
+        href="#"
+      >
+        <span class="material-symbols-outlined">person</span>
+        <span class="text-[10px] font-bold uppercase tracking-widest"
+          >Profile</span
+        >
+      </a>
+    </nav>
+    <script src="parkiq-api.js"></script>
+  </body>
+</html>

@@ -1,0 +1,622 @@
+<!doctype html>
+
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>ParkIQ - Live Spot Map</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#ffffff",
+              "surface-variant": "#e0e3e5",
+              "primary-fixed": "#d8e3fb",
+              "primary-fixed-dim": "#bcc7de",
+              error: "#ba1a1a",
+              primary: "#091426",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "on-surface-variant": "#45474c",
+              "secondary-container": "#40c2fd",
+              "on-error-container": "#93000a",
+              "on-secondary-fixed": "#001e2c",
+              "surface-container-lowest": "#ffffff",
+              "surface-dim": "#d8dadc",
+              "on-primary": "#ffffff",
+              "on-tertiary-fixed": "#131b2e",
+              "outline-variant": "#c5c6cd",
+              "on-tertiary-container": "#888fa7",
+              "surface-container-low": "#f2f4f6",
+              outline: "#75777d",
+              "on-tertiary": "#ffffff",
+              "surface-container-highest": "#e0e3e5",
+              "on-primary-fixed": "#111c2d",
+              "tertiary-fixed": "#dae2fd",
+              secondary: "#00668a",
+              "surface-tint": "#545f73",
+              "inverse-primary": "#bcc7de",
+              "secondary-fixed-dim": "#7bd0ff",
+              "on-secondary-container": "#004d6a",
+              "surface-bright": "#f7f9fb",
+              "primary-container": "#1e293b",
+              background: "#f7f9fb",
+              "surface-container-high": "#e6e8ea",
+              "surface-container": "#eceef0",
+              "tertiary-container": "#20283c",
+              "secondary-fixed": "#c4e7ff",
+              "on-tertiary-fixed-variant": "#3f465c",
+              tertiary: "#0b1426",
+              "inverse-on-surface": "#eff1f3",
+              "inverse-surface": "#2d3133",
+              "on-background": "#191c1e",
+              "on-secondary-fixed-variant": "#004c69",
+              "on-primary-fixed-variant": "#3c475a",
+              "on-primary-container": "#8590a6",
+              "tertiary-fixed-dim": "#bec6e0",
+              surface: "#f7f9fb",
+              "on-surface": "#191c1e",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            fontFamily: {
+              headline: ["Inter"],
+              body: ["Inter"],
+              label: ["Inter"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(20px);
+      }
+      .custom-shadow {
+        box-shadow: 0 10px 30px -5px rgba(9, 20, 38, 0.12);
+      }
+    </style>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body class="bg-background text-on-background font-body overflow-x-hidden">
+    <!-- NavigationDrawer -->
+    <aside
+      class="fixed left-0 top-0 h-full z-40 py-6 px-4 bg-[#1e293b] h-full w-72 flex-col hidden md:flex shadow-2xl shadow-slate-900/50"
+    >
+      <div class="mb-10 px-4">
+        <span class="text-2xl font-black text-white tracking-tighter"
+          >ParkIQ</span
+        >
+      </div>
+      <nav class="flex-1 space-y-1">
+        <a
+          class="text-[#94a3b8] hover:text-white flex items-center gap-3 px-4 py-3 mb-1 font-inter tracking-tight font-semibold hover:bg-slate-800/40 transition-all scale-95 active:scale-100 duration-200"
+          href="#"
+        >
+          <span class="material-symbols-outlined">dashboard</span>
+          Dashboard
+        </a>
+        <a
+          class="text-[#38bdf8] bg-slate-800/50 rounded-lg flex items-center gap-3 px-4 py-3 mb-1 font-inter tracking-tight font-semibold transition-all scale-95 active:scale-100 duration-200"
+          href="#"
+        >
+          <span
+            class="material-symbols-outlined"
+            style="font-variation-settings: &quot;FILL&quot; 1"
+            >map</span
+          >
+          Live Map
+        </a>
+        <a
+          class="text-[#94a3b8] hover:text-white flex items-center gap-3 px-4 py-3 mb-1 font-inter tracking-tight font-semibold hover:bg-slate-800/40 transition-all scale-95 active:scale-100 duration-200"
+          href="#"
+        >
+          <span class="material-symbols-outlined">event_seat</span>
+          Reservations
+        </a>
+        <a
+          class="text-[#94a3b8] hover:text-white flex items-center gap-3 px-4 py-3 mb-1 font-inter tracking-tight font-semibold hover:bg-slate-800/40 transition-all scale-95 active:scale-100 duration-200"
+          href="#"
+        >
+          <span class="material-symbols-outlined">confirmation_number</span>
+          Tickets
+        </a>
+        <a
+          class="text-[#94a3b8] hover:text-white flex items-center gap-3 px-4 py-3 mb-1 font-inter tracking-tight font-semibold hover:bg-slate-800/40 transition-all scale-95 active:scale-100 duration-200"
+          href="#"
+        >
+          <span class="material-symbols-outlined">settings</span>
+          Admin
+        </a>
+      </nav>
+    </aside>
+    <!-- Main Canvas -->
+    <main class="md:ml-72 min-h-screen">
+      <!-- TopAppBar -->
+      <header
+        class="flex justify-between items-center px-8 sticky top-0 z-30 w-full h-16 bg-white dark:bg-slate-900 bg-[#f2f4f6] dark:bg-slate-800 transition-opacity"
+      >
+        <div class="flex items-center gap-4">
+          <span
+            class="material-symbols-outlined text-[#091426] dark:text-slate-100"
+            >menu</span
+          >
+          <h1
+            class="text-sm font-medium uppercase tracking-widest text-[#45474c] dark:text-slate-100"
+          >
+            Operational Overview
+          </h1>
+        </div>
+        <div class="flex items-center gap-6">
+          <div
+            class="flex items-center gap-2 px-3 py-1 bg-surface-container rounded-full"
+          >
+            <span
+              class="w-2 h-2 rounded-full bg-secondary animate-pulse"
+            ></span>
+            <span
+              class="text-[10px] font-bold uppercase tracking-tighter text-on-surface-variant"
+              >Live Sync</span
+            >
+          </div>
+          <div
+            class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant"
+          >
+            <img
+              class="w-full h-full object-cover"
+              data-alt="professional portrait of a facility manager in a modern office setting with natural lighting"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt5gluMxhxsw0GFR9IGbbx7WX632m5arOt9DXjEjKwR-yQdLJYqh6dPS_SaPrakUHGPRuLHYRMu2Nw-G2alv1SiAt8Fbt4U7ttK7UsmBPf2wr1LBysn16w54ETClOqpPrPHLG1lv4UebPPlwymINuteJWJvnSFoybRPK25Px8k20SL3avbmwGEmWYjRUEyYINibVmJGPX22uzQKQ8FyiS5_UZEY2IIJeu0-Kd_qI3vvvn5QUkWRkmgn0ImdG_belkf4R7xIL-DrYY"
+            />
+          </div>
+        </div>
+      </header>
+      <!-- Content Area -->
+      <div class="p-8 max-w-[1600px] mx-auto">
+        <!-- Filters & Map Header -->
+        <div
+          class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12"
+        >
+          <div>
+            <h2
+              class="text-4xl font-extrabold tracking-tight text-primary mb-2"
+            >
+              Live Spot Map
+            </h2>
+            <p class="text-on-surface-variant max-w-md">
+              Precision monitoring of the central parking facility.
+              Floor-by-floor real-time occupancy and maintenance status.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- Floor Select -->
+            <div class="bg-surface-container-low p-1 rounded-xl flex">
+              <button
+                class="px-6 py-2 rounded-lg bg-surface-container-lowest text-primary font-bold shadow-sm text-sm"
+              >
+                B1
+              </button>
+              <button
+                class="px-6 py-2 rounded-lg text-on-surface-variant hover:text-primary transition-colors text-sm font-medium"
+              >
+                F1
+              </button>
+              <button
+                class="px-6 py-2 rounded-lg text-on-surface-variant hover:text-primary transition-colors text-sm font-medium"
+              >
+                F2
+              </button>
+            </div>
+            <!-- Zone Select -->
+            <select
+              class="bg-surface-container-low border-none rounded-xl px-4 py-2 text-sm font-medium text-primary focus:ring-2 focus:ring-secondary"
+            >
+              <option>All Zones</option>
+              <option>Zone Alpha (Premium)</option>
+              <option>Zone Beta (Standard)</option>
+              <option>EV Charging Hub</option>
+            </select>
+            <!-- Vehicle Filter -->
+            <button
+              class="bg-surface-container-low p-2 rounded-xl text-primary hover:bg-surface-container transition-colors"
+            >
+              <span class="material-symbols-outlined">filter_list</span>
+            </button>
+          </div>
+        </div>
+        <!-- Map Visualization (The Asymmetric Bento Map) -->
+        <div class="grid grid-cols-12 gap-8 mb-12 relative">
+          <!-- Main Grid Section -->
+          <div
+            class="col-span-12 xl:col-span-9 bg-surface-container-low rounded-3xl p-10 min-h-[600px] relative overflow-hidden custom-shadow"
+          >
+            <!-- Floating Map Controls -->
+            <div class="absolute top-6 right-6 flex flex-col gap-2 z-20">
+              <button
+                class="w-10 h-10 glass-panel rounded-full flex items-center justify-center shadow-lg text-primary"
+              >
+                <span class="material-symbols-outlined">add</span>
+              </button>
+              <button
+                class="w-10 h-10 glass-panel rounded-full flex items-center justify-center shadow-lg text-primary"
+              >
+                <span class="material-symbols-outlined">remove</span>
+              </button>
+              <button
+                class="w-10 h-10 glass-panel rounded-full flex items-center justify-center shadow-lg text-primary"
+              >
+                <span class="material-symbols-outlined">my_location</span>
+              </button>
+            </div>
+            <!-- Spot Grid Representation -->
+            <div
+              class="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-4 lg:gap-6 relative"
+            >
+              <!-- Spot Row A -->
+              <div
+                class="bg-green-100 border-2 border-green-200 aspect-square rounded-2xl flex items-center justify-center relative group cursor-pointer hover:scale-105 transition-transform"
+              >
+                <span class="text-xs font-bold text-green-700">A-01</span>
+                <div
+                  class="absolute inset-0 bg-green-500/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity"
+                ></div>
+              </div>
+              <div
+                class="bg-red-100 border-2 border-red-200 aspect-square rounded-2xl flex items-center justify-center relative group cursor-pointer hover:scale-105 transition-transform"
+              >
+                <span class="text-xs font-bold text-red-700">A-02</span>
+              </div>
+              <div
+                class="bg-red-100 border-2 border-red-200 aspect-square rounded-2xl flex items-center justify-center relative"
+              >
+                <span class="text-xs font-bold text-red-700">A-03</span>
+              </div>
+              <div
+                class="bg-green-100 border-2 border-green-200 aspect-square rounded-2xl flex items-center justify-center cursor-pointer"
+              >
+                <span class="text-xs font-bold text-green-700">A-04</span>
+              </div>
+              <div
+                class="bg-surface-variant border-2 border-outline-variant aspect-square rounded-2xl flex items-center justify-center opacity-60"
+              >
+                <span class="material-symbols-outlined text-outline"
+                  >build</span
+                >
+              </div>
+              <div
+                class="bg-amber-100 border-2 border-amber-200 aspect-square rounded-2xl flex items-center justify-center"
+              >
+                <span class="text-xs font-bold text-amber-700">A-06</span>
+              </div>
+              <div
+                class="bg-red-100 border-2 border-red-200 aspect-square rounded-2xl flex items-center justify-center"
+              >
+                <span class="text-xs font-bold text-red-700">A-07</span>
+              </div>
+              <div
+                class="bg-green-100 border-2 border-green-200 aspect-square rounded-2xl flex items-center justify-center"
+              >
+                <span class="text-xs font-bold text-green-700">A-08</span>
+              </div>
+              <!-- Spot Row B (Wider Driveway Gap) -->
+              <div class="col-span-full h-8 flex items-center px-4">
+                <div
+                  class="w-full border-t border-dashed border-outline-variant"
+                ></div>
+              </div>
+              <!-- Spot Row B -->
+              <div
+                class="bg-red-100 border-2 border-red-200 aspect-square rounded-2xl flex items-center justify-center relative"
+              >
+                <span class="text-xs font-bold text-red-700">B-01</span>
+                <!-- POPUP CARD: Selected Spot -->
+                <div
+                  class="absolute -top-48 left-1/2 -translate-x-1/2 w-64 glass-panel p-5 rounded-3xl shadow-2xl z-30 border border-white/50"
+                >
+                  <div class="flex justify-between items-start mb-3">
+                    <span
+                      class="bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wider"
+                      >Occupied</span
+                    >
+                    <span class="text-primary font-black">B-01</span>
+                  </div>
+                  <div class="space-y-2 mb-4">
+                    <div class="flex justify-between text-xs">
+                      <span class="text-on-surface-variant">Vehicle</span>
+                      <span class="font-bold">Tesla Model S (Blue)</span>
+                    </div>
+                    <div class="flex justify-between text-xs">
+                      <span class="text-on-surface-variant">Duration</span>
+                      <span class="font-bold">02h 45m</span>
+                    </div>
+                    <div class="flex justify-between text-xs">
+                      <span class="text-on-surface-variant">Plate</span>
+                      <span class="font-bold">789-WXY</span>
+                    </div>
+                  </div>
+                  <button
+                    class="w-full bg-primary text-white py-2 rounded-xl text-xs font-bold hover:opacity-90 transition-opacity"
+                  >
+                    View Details
+                  </button>
+                </div>
+              </div>
+              <div
+                class="bg-red-100 border-2 border-red-200 aspect-square rounded-2xl flex items-center justify-center"
+              >
+                <span class="text-xs font-bold text-red-700">B-02</span>
+              </div>
+              <div
+                class="bg-green-100 border-2 border-green-200 aspect-square rounded-2xl flex items-center justify-center"
+              >
+                <span class="text-xs font-bold text-green-700">B-03</span>
+              </div>
+              <div
+                class="bg-green-100 border-2 border-green-200 aspect-square rounded-2xl flex items-center justify-center"
+              >
+                <span class="text-xs font-bold text-green-700">B-04</span>
+              </div>
+              <div
+                class="bg-green-100 border-2 border-green-200 aspect-square rounded-2xl flex items-center justify-center"
+              >
+                <span class="text-xs font-bold text-green-700">B-05</span>
+              </div>
+              <div
+                class="bg-green-100 border-2 border-green-200 aspect-square rounded-2xl flex items-center justify-center"
+              >
+                <span class="text-xs font-bold text-green-700">B-06</span>
+              </div>
+              <div
+                class="bg-green-100 border-2 border-green-200 aspect-square rounded-2xl flex items-center justify-center"
+              >
+                <span class="text-xs font-bold text-green-700">B-07</span>
+              </div>
+              <div
+                class="bg-amber-100 border-2 border-amber-200 aspect-square rounded-2xl flex items-center justify-center"
+              >
+                <span class="text-xs font-bold text-amber-700">B-08</span>
+              </div>
+              <!-- Spot Row C -->
+              <div
+                class="bg-red-100 border-2 border-red-200 aspect-square rounded-2xl flex items-center justify-center"
+              >
+                <span class="text-xs font-bold text-red-700">C-01</span>
+              </div>
+              <div
+                class="bg-red-100 border-2 border-red-200 aspect-square rounded-2xl flex items-center justify-center"
+              >
+                <span class="text-xs font-bold text-red-700">C-02</span>
+              </div>
+              <div
+                class="bg-red-100 border-2 border-red-200 aspect-square rounded-2xl flex items-center justify-center"
+              >
+                <span class="text-xs font-bold text-red-700">C-03</span>
+              </div>
+              <div
+                class="bg-green-100 border-2 border-green-200 aspect-square rounded-2xl flex items-center justify-center"
+              >
+                <span class="text-xs font-bold text-green-700">C-04</span>
+              </div>
+              <div
+                class="bg-green-100 border-2 border-green-200 aspect-square rounded-2xl flex items-center justify-center"
+              >
+                <span class="text-xs font-bold text-green-700">C-05</span>
+              </div>
+              <div
+                class="bg-green-100 border-2 border-green-200 aspect-square rounded-2xl flex items-center justify-center"
+              >
+                <span class="text-xs font-bold text-green-700">C-06</span>
+              </div>
+              <div
+                class="bg-red-100 border-2 border-red-200 aspect-square rounded-2xl flex items-center justify-center"
+              >
+                <span class="text-xs font-bold text-red-700">C-07</span>
+              </div>
+              <div
+                class="bg-red-100 border-2 border-red-200 aspect-square rounded-2xl flex items-center justify-center"
+              >
+                <span class="text-xs font-bold text-red-700">C-08</span>
+              </div>
+            </div>
+            <!-- Aesthetic Floor Texture (Mocked Background) -->
+            <div
+              class="absolute inset-0 pointer-events-none opacity-20 -z-10"
+              style="
+                background-image: radial-gradient(
+                  circle,
+                  #091426 1px,
+                  transparent 1px
+                );
+                background-size: 24px 24px;
+              "
+            ></div>
+          </div>
+          <!-- Side Stats Panel -->
+          <div class="col-span-12 xl:col-span-3 flex flex-col gap-8">
+            <!-- Occupancy Card -->
+            <div
+              class="bg-surface-container-lowest p-8 rounded-3xl custom-shadow flex flex-col justify-between h-full"
+            >
+              <div>
+                <div class="flex justify-between items-center mb-6">
+                  <h3
+                    class="text-on-surface-variant text-xs font-bold uppercase tracking-widest"
+                  >
+                    Global Live Stats
+                  </h3>
+                  <span
+                    class="bg-secondary/10 text-secondary px-3 py-1 rounded-full text-[10px] font-black"
+                    >ACTIVE</span
+                  >
+                </div>
+                <div class="space-y-8">
+                  <div>
+                    <div class="flex justify-between items-end mb-2">
+                      <span class="text-4xl font-black text-primary">82%</span>
+                      <span class="text-xs text-on-surface-variant font-medium"
+                        >B1 Floor Occupancy</span
+                      >
+                    </div>
+                    <div
+                      class="w-full h-3 bg-surface-container rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-secondary rounded-full"
+                        style="width: 82%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-4">
+                    <div class="p-4 bg-surface-container-low rounded-2xl">
+                      <span
+                        class="block text-[10px] uppercase font-bold text-on-surface-variant mb-1"
+                        >Available</span
+                      >
+                      <span class="text-2xl font-black text-green-600">42</span>
+                    </div>
+                    <div class="p-4 bg-surface-container-low rounded-2xl">
+                      <span
+                        class="block text-[10px] uppercase font-bold text-on-surface-variant mb-1"
+                        >Reserved</span
+                      >
+                      <span class="text-2xl font-black text-amber-500">12</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-12 pt-8 border-t border-outline-variant/30">
+                <p
+                  class="text-[10px] leading-relaxed text-on-surface-variant italic"
+                >
+                  "Peak hour detected. Dynamic pricing auto-adjustment suggested
+                  for F1 premium zones."
+                </p>
+                <button
+                  class="mt-4 w-full py-3 bg-primary-container text-white rounded-xl text-xs font-bold tracking-wide uppercase hover:bg-primary transition-colors"
+                >
+                  Adjust Pricing
+                </button>
+              </div>
+            </div>
+            <!-- Security Feed Quick View -->
+            <div
+              class="bg-primary rounded-3xl overflow-hidden relative group h-[220px]"
+            >
+              <img
+                class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-700"
+                data-alt="security camera feed showing a clean modern underground parking garage with bright white fluorescent lights"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5odDu9DharH-MpjbWSPL-cCWtGLguAOmcs1MpePCXsdRGV0A3MishxvGD8t3TcA4VXqIukxUevwmwoIpNd4rNv3LTQRYKPeBOLLAaPhcJ6fHikqRbxq0yQVprTcEVBglwxxG3DYPCcv35VCjqPQ9TaRyFse0KYyxK1XwjA-j3SXuLwS7L2SmzX0LntBoyzWlV01G_U6hxF50HL7ZEDcjpvHm0b-pxeXNsfOwuCpYTLatiodEzA5HBpVzDGDZQWXe_h0YciDwfwxI"
+              />
+              <div
+                class="absolute inset-0 p-6 flex flex-col justify-between pointer-events-none"
+              >
+                <div class="flex items-center gap-2">
+                  <div
+                    class="w-2 h-2 rounded-full bg-red-500 animate-pulse"
+                  ></div>
+                  <span
+                    class="text-[10px] font-bold text-white uppercase tracking-widest"
+                    >CAM_B1_ENTRANCE</span
+                  >
+                </div>
+                <span
+                  class="material-symbols-outlined text-white text-4xl opacity-50"
+                  >videocam</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Legend Bar -->
+        <div
+          class="bg-surface-container-low rounded-2xl p-6 flex flex-wrap items-center justify-between gap-6"
+        >
+          <div class="flex flex-wrap items-center gap-8">
+            <div class="flex items-center gap-3">
+              <div class="w-4 h-4 rounded-md bg-green-500"></div>
+              <span class="text-xs font-bold text-primary">Available</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-4 h-4 rounded-md bg-red-500"></div>
+              <span class="text-xs font-bold text-primary">Occupied</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-4 h-4 rounded-md bg-amber-400"></div>
+              <span class="text-xs font-bold text-primary">Reserved</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-4 h-4 rounded-md bg-outline"></div>
+              <span class="text-xs font-bold text-primary">Maintenance</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-4 h-4 rounded-md bg-secondary-container"></div>
+              <span class="text-xs font-bold text-primary">EV Only</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-on-surface-variant">
+            <span class="material-symbols-outlined text-sm">schedule</span>
+            <span class="text-xs font-medium uppercase tracking-tight"
+              >Data auto-refreshes in 12s</span
+            >
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- Mobile Navigation (Visible on small screens) -->
+    <nav
+      class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-outline-variant/30 flex justify-around items-center py-3 z-50"
+    >
+      <button class="flex flex-col items-center gap-1 text-on-surface-variant">
+        <span class="material-symbols-outlined">dashboard</span>
+        <span class="text-[10px] font-bold">Dash</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 text-secondary">
+        <span
+          class="material-symbols-outlined"
+          style="font-variation-settings: &quot;FILL&quot; 1"
+          >map</span
+        >
+        <span class="text-[10px] font-bold">Map</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 text-on-surface-variant">
+        <span class="material-symbols-outlined">event_seat</span>
+        <span class="text-[10px] font-bold">Resv</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 text-on-surface-variant">
+        <span class="material-symbols-outlined">settings</span>
+        <span class="text-[10px] font-bold">Admin</span>
+      </button>
+    </nav>
+    <script src="parkiq-api.js"></script>
+  </body>
+</html>

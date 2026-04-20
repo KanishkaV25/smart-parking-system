@@ -37,7 +37,8 @@ public class SecurityConfig {
                         .requestMatchers("/auth/**", "/index.html", "/app.js", "/styles.css", "/", "/*.html", "/*.js", "/*.css", "/assets/**", "/favicon.ico").permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                         .requestMatchers("/actuator/**").permitAll()
-                        .requestMatchers("/park/**", "/exit/**", "/dashboard/**").authenticated()
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/park/**", "/exit/**", "/dashboard/**", "/pricing/**", "/reserve", "/reserve/**").authenticated()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(e -> e.authenticationEntryPoint((request, response, authException) -> {
